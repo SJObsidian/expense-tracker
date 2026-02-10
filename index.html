@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- LOGIN CARD -->
+    <section class="card" id="loginCard">
+      <h2>Login</h2>
+      <form id="loginForm" class="form">
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter your email"
+          required
+        />
+        <button class="btn" type="submit">
+          Send login link
+        </button>
+      </form>
+    </section>
+
+    <!-- APP WRAPPER (hidden until logged in) -->
+    <div id="appWrap" style="display:none;">
+
+      <header class="header">
+        <div>
+          <h1>Expense Tracker</h1>
+          <p class="muted">Track daily, weekly, and monthly spend.</p>
+        </div>
+
+        <div style="display:flex; gap:8px; align-items:center;">
+          <div class="date-pill" id="todayPill"></div>
+          <button class="btn btn-ghost" id="logoutBtn" type="button">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- ADD EXPENSE -->
+      <section class="card">
+        <h2>Add expense</h2>
+
+        <form id="expenseForm" class="form">
+          <label class="field">
+            <span>Description</span>
+            <input
+              id="desc"
+              type="text"
+              placeholder="e.g., Lunch, Gas"
+              required
+            />
+          </label>
+
+          <div class="grid">
+            <label class="field">
+              <span>Amount</span>
+              <input
+                id="amount"
+                type="number"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                required
+              />
+            </label>
+
+            <label class="field">
+              <span>Date</span>
+              <input id="date" type="date" required />
+            </label>
+          </div>
+
+          <button class="btn" type="submit">Add</button>
+        </form>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats">
+        <div class="stat card">
+          <div class="stat-label">Today</div>
+          <div class="stat-value" id="todayTotal">$0.00</div>
+        </div>
+
+        <div class="stat card">
+          <div class="stat-label">This week</div>
+          <div class="stat-value" id="weekTotal">$0.00</div>
+        </div>
+
+        <div class="stat card">
+          <div class="stat-label">This month</div>
+          <div class="stat-value" id="monthTotal">$0.00</div>
+        </div>
+      </section>
+
+      <!-- EXPENSE LIST -->
+      <section class="card">
+        <div class="list-header">
+          <h2>Expenses</h2>
+          <button class="btn btn-ghost" id="clearAllBtn" type="button">
+            Clear all
+          </button>
+        </div>
+
+        <div id="emptyState" class="empty muted">
+          No expenses yet.
+        </div>
+
+        <ul id="expenseList" class="list"></ul>
+      </section>
+
+      <footer class="footer muted">
+        Synced with Supabase cloud storage.
+      </footer>
+
+    </div>
+
+  </main>
+
+  <!-- SUPABASE (must load before app.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- YOUR APP -->
+  <script src="./app.js"></script>
+</body>
+</html>
